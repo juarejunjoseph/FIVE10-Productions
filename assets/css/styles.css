@@ -71,6 +71,18 @@ body{padding-top:var(--reference-header-height)}
 }
 @media(max-width:768px){:root{--reference-header-height:82px}.site-header__inner{padding:0 18px}.site-header__logo{width:102px;height:48px}}
 
+/* Homepage promotional video section (before "We Make Things Happen") */
+.home-promo-video{position:relative;width:100%;background:linear-gradient(135.98deg,#300000 34.856%,#590f0f 99.485%);overflow:hidden}
+.home-promo-video__frame{position:relative;isolation:isolate;width:100%;aspect-ratio:16 / 9;background:#300000;overflow:hidden}
+.home-promo-video__media{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none}
+.home-promo-video__media::-webkit-media-controls,
+.home-promo-video__media::-webkit-media-controls-panel,
+.home-promo-video__media::-webkit-media-controls-play-button,
+.home-promo-video__media::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important;pointer-events:none!important}
+.home-promo-video__overlay{position:absolute;inset:0;pointer-events:none}
+.home-promo-video__overlay--screen{z-index:2;background:linear-gradient(135.98deg,#4b0708 0%,#6a1013 100%);mix-blend-mode:screen;opacity:.65}
+.home-promo-video__overlay--shade{z-index:3;background:linear-gradient(180deg,rgba(48,0,0,.18) 0%,transparent 16%,transparent 78%,rgba(48,0,0,.72) 100%),linear-gradient(135.98deg,rgba(95,10,14,.36) 0%,rgba(138,16,26,.34) 55%,rgba(48,0,0,.48) 100%)}
+
 /* Home hero: typography, scale and gradient follow the supplied reference */
 .home-hero.home-hero-reference{height:912px;min-height:690px;position:relative;display:flex;justify-content:center;align-items:center;text-align:center;color:#fff;background:linear-gradient(135.98deg,#300000 34.856%,#590f0f 99.485%);overflow:hidden}
 .home-hero.home-hero-reference:after{display:none}
@@ -86,6 +98,8 @@ body{padding-top:var(--reference-header-height)}
 .reference-hero-button{display:inline-flex;align-items:center;justify-content:center;min-width:364px;min-height:71px;padding:18px 36px;border:1px solid rgba(255,255,255,.12);border-radius:105px;background:rgba(255,255,255,.2);box-shadow:0 3px 34px 1px rgba(0,0,0,.19);color:#fff;font-size:20px;font-weight:400;letter-spacing:2.6px;white-space:nowrap}
 .reference-hero-button:hover{background:rgba(255,255,255,.3);transform:none}
 .reference-hero-actions.hero-enter{opacity:0;transform:translateY(18px);animation:heroIn .8s var(--ease) .64s forwards}
+.home-hero-waterfall:not(.is-visible) .reference-title-line,
+.home-hero-waterfall:not(.is-visible) .reference-hero-actions.hero-enter{opacity:0;transform:translateY(20px);animation:none}
 
 /* Wide visual region immediately below the hero is the image slideshow slot */
 .home-gallery{height:851px;position:relative;overflow:hidden;background:#250000}
@@ -202,7 +216,7 @@ body{padding-top:var(--reference-header-height)}
   .site-footer__social-heading{margin-top:26px!important}
   .site-footer__contact p:nth-of-type(2),.site-footer__contact p:nth-of-type(3),.site-footer__contact p:nth-of-type(4){margin-top:22px}
 }
-@media(prefers-reduced-motion:reduce){.reference-title-line,.reference-hero-actions.hero-enter{opacity:1;transform:none;animation:none}.home-logo-section .logo-track{animation:none}}
+@media(prefers-reduced-motion:reduce){.reference-title-line,.reference-hero-actions.hero-enter,.home-hero-waterfall:not(.is-visible) .reference-title-line,.home-hero-waterfall:not(.is-visible) .reference-hero-actions.hero-enter{opacity:1;transform:none;animation:none}.home-logo-section .logo-track{animation:none}}
 
 
 /* Navigation correction: keep the hamburger on every screen size.

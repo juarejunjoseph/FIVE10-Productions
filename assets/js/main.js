@@ -106,6 +106,58 @@
     link.href = `mailto:${data.contactEmail}`;
   });
 
+  function initPromoVideo() {
+    const promoVideo = byId('home-promo-video');
+    if (!promoVideo) return;
+    // Enforce silent autoplay with no audio or player controls.
+    promoVideo.muted = true;
+    promoVideo.defaultMuted = true;
+    promoVideo.volume = 0;
+    promoVideo.controls = false;
+
+    const tryPlay = () => {
+      if (!promoVideo.paused) return;
+      const playPromise = promoVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    };
+
+    tryPlay();
+    promoVideo.addEventListener('loadedmetadata', tryPlay, { once: true });
+    promoVideo.addEventListener('canplay', tryPlay, { once: true });
+    window.addEventListener('pageshow', tryPlay);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) tryPlay();
+    });
+  }
+
+  function initHeroWaterfall() {
+    const heroSection = document.querySelector('.home-hero-waterfall');
+    if (!heroSection) return;
+    const triggerTarget = heroSection.querySelector('.hero-copy-reference') || heroSection;
+
+    if (!('IntersectionObserver' in window)) {
+      heroSection.classList.add('is-visible');
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          heroSection.classList.add('is-visible');
+        } else if (entry.boundingClientRect.top >= (window.innerHeight || document.documentElement.clientHeight)) {
+          // Reset only when scrolled back above the hero so scrolling down replays the waterfall.
+          heroSection.classList.remove('is-visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+    observer.observe(triggerTarget);
+  }
+
+  initPromoVideo();
+  initHeroWaterfall();
   renderClientLogos();
   renderHeroGallery();
   renderFeaturedSlides();
